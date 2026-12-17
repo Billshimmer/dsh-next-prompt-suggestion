@@ -22,7 +22,7 @@
 | `cordis.patch.yml` | Bundle 注册和默认配置。 |
 | `test/` | Host 冒烟测试、Client 渲染/Tab 冒烟测试、本地模块解析 hook。 |
 | `README.md`、`CHANGELOG.md`、`LICENSE` | 中文使用说明、变更记录与 MIT 许可证。 |
-| `docs/` | 投稿草稿、截图清单、发布清单与当前界面示意图。 |
+| `docs/` | 投稿草稿、截图说明、发布清单与真实界面截图。 |
 
 当前已经具备：
 
@@ -32,13 +32,13 @@
 - `README.md` 已按公开用户口径重写，包含证据规则、截图说明、配置、隐私、诊断和测试；`CHANGELOG.md`、`LICENSE`、`screenshots.json`、`.gitignore` 已补齐。
 - `debug` 默认 `false`；显式开启后才写 info 级诊断日志。
 - 已实现并测试“有依据的下一步”差异点及无依据时的对话上下文回退，投稿描述已同步为这项可验证行为。
+- `screenshots.json` 与两张真实 DSH 界面截图已加入（`docs/screenshots/evidence-preview.png`、`context-preview.png`），分别展示“依据型建议”和“上下文回退建议”的 placeholder 状态。
 
 已完成公开身份同步：`package.json.name`、`cordis.patch.yml.name`、`client.js` 的 ModuleLoader `id` 和测试断言均为 `dsh-next-prompt-suggestion`；仓库地址已写入 `package.json`、README、投稿草稿与本文。
 
 仍待完成：
 
-- `screenshots.json` 和两张界面示意图已加入（`docs/screenshots/`）；仍是 HTML 渲染的示意图，需按 [SCREENSHOTS.md](SCREENSHOTS.md) 原地替换成真实截图后再删除 README 中的示意图说明。
-- 图标尚未添加（推荐项，不阻塞收录）。
+- 可选图标尚未添加（推荐项，不阻塞收录）。
 
 ## 2. 投稿到 awesome 仓库时的硬性检查
 
@@ -154,7 +154,7 @@ tarball: https://github.com/<owner>/<repo>/releases/download/v0.1.0/<name>-0.1.0
 
 等待素材后处理：
 
-- [ ] 用真实 DSH 界面截图原地替换 `docs/screenshots/placeholder-preview.png` 与 `accepted-preview.png`，随后按 `SCREENSHOTS.md` 移除 README 的“界面示意图”说明并删除 `source.html`。
+- [x] 用两张真实 DSH 截图展示“依据型建议”和“上下文回退建议”（`evidence-preview.png` / `context-preview.png`），README、`SCREENSHOTS.md` 与 `screenshots.json` 已同步，旧示意图与 `source.html` 已删除。
 - [ ] 可选图标 `assets/icon-180.png`；不阻塞投稿。
 - [x] 添加 `dsh-plugin` topic（2026-12-17 已设置）；仓库需创建满 1 天后再提交市场 PR。
 
