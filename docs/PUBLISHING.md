@@ -3,7 +3,7 @@
 > 依据：2026-12-17 阅读的 [contributing.md](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/blob/main/contributing.md)、[pull_request_template.md](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/blob/main/.github/pull_request_template.md)，以及 [DSH 插件开发文档](https://github.com/deepseek-ai/deepseek-harness)。  
 > 这里的“插件市场”按文档所指向的 [awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin) 收录流程执行；收录后的展示端包括 [dsh-market](https://github.com/dsh-market/dsh-market)。
 >
-> 最新进度：已实现“有依据的下一步”差异点及无依据时的上下文回退，通过 Host/Client 冒烟测试。公开包名已确定为 `dsh-next-prompt-suggestion`；GitHub 仓库为 <https://github.com/Billshimmer/dsh-next-prompt-suggestion>。真实截图仍待补齐。
+> 最新进度：已实现“有依据的下一步”差异点及无依据时的上下文回退，通过 Host/Client 冒烟测试。公开包名已确定为 `dsh-next-prompt-suggestion`；GitHub 仓库为 <https://github.com/Billshimmer/dsh-next-prompt-suggestion>，文件已同步并已添加 `dsh-plugin` topic。真实截图仍待补齐；仓库创建于 2026-12-17，需满 1 天后才能提交收录 PR。
 >
 > 已填入仓库地址的投稿草稿：[awesome-dsh-plugin.draft.yml](awesome-dsh-plugin.draft.yml)；真实截图清单：[SCREENSHOTS.md](SCREENSHOTS.md)。
 
@@ -67,7 +67,8 @@ description:
 
 - [ ] 只在 `data/plugins/` 新增自己的 YAML 文件
 - [ ] 目标仓库有可安装的 `dsh.bundle`
-- [ ] 仓库已公开且创建满 1 天，已加 `dsh-plugin` topic
+- [x] 仓库已公开，已加 `dsh-plugin` topic
+- [ ] 仓库创建满 1 天（本仓库创建于 2026-12-17）
 - [ ] `category: ui`、描述准确且无夸张词
 - [ ] 不手改/不提交生成的 README
 - [ ] 如提供 `icon`/`tarball`，URL 为 GitHub 托管且类型正确
@@ -149,12 +150,13 @@ tarball: https://github.com/<owner>/<repo>/releases/download/v0.1.0/<name>-0.1.0
 - [x] 新增 `.gitignore`（忽略 node_modules、.DS_Store、*.tgz、npm-debug.log*）。
 - [x] 公开包名定为 `dsh-next-prompt-suggestion`，已同步 bundle 注册、ModuleLoader id、README、测试断言与投稿草稿；`repository`/`homepage`/`bugs`/`author`/`keywords` 已补齐。
 - [x] 初始化 Git 仓库并创建公开 GitHub 仓库 <https://github.com/Billshimmer/dsh-next-prompt-suggestion>。
+- [x] 18 个文件已通过 GitHub 网页上传同步；仓库内容与本地 `git ls-files -s` 校验一致（2026-12-17）；本机未配置 GitHub 推送凭据。
 
 等待素材后处理：
 
 - [ ] 用真实 DSH 界面截图原地替换 `docs/screenshots/placeholder-preview.png` 与 `accepted-preview.png`，随后按 `SCREENSHOTS.md` 移除 README 的“界面示意图”说明并删除 `source.html`。
 - [ ] 可选图标 `assets/icon-180.png`；不阻塞投稿。
-- [ ] 添加 `dsh-plugin` topic；仓库需创建满 1 天后再提交市场 PR。
+- [x] 添加 `dsh-plugin` topic（2026-12-17 已设置）；仓库需创建满 1 天后再提交市场 PR。
 
 已确定不做：暂不发布 npm，因此不需要 npm 登录或 registry 验证。
 
@@ -179,7 +181,7 @@ tarball: https://github.com/<owner>/<repo>/releases/download/v0.1.0/<name>-0.1.0
 
 1. 公开身份已同步：公开包名 `dsh-next-prompt-suggestion` 与仓库 `Billshimmer/dsh-next-prompt-suggestion`。
 2. 用户提供真实截图路径后，按 `SCREENSHOTS.md` 替换两张图，更新 README 说明（删掉示意图声明），再跑一次 `npm test` 和 `npm pack --dry-run --json`。
-3. 在插件目录 `git init`、提交、创建公开 GitHub 仓库并推送，添加 `dsh-plugin` topic；等待仓库创建满 1 天。
+3. 在插件目录 `git init`、提交、创建公开 GitHub 仓库并同步文件（本轮通过 GitHub 网页上传），添加 `dsh-plugin` topic；等待仓库创建满 1 天。
 4. Fork/clone awesome-dsh-plugin，把填好的 `docs/awesome-dsh-plugin.draft.yml` 复制为 `data/plugins/<owner>__<repo>.yml`；用 `npm ci && node scripts/generate-readme.mjs` 预览校验，只提交这一个新增文件。
 5. 按 PR 模板提 PR；仓库不到 1 天时 CI 会自动挡住，等待重跑，不要为了重跑推空提交，也不要手改生成的 README。
 
