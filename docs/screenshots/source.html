@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>next-prompt-suggestion preview</title>
+  <style>
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+    body {
+      background: #f4f2ed;
+      color: #2c2b28;
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .app { display: grid; grid-template-columns: 240px minmax(0, 1fr); height: 100vh; }
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      padding: 22px 14px 18px;
+      background: #eceae3;
+      border-right: 1px solid #dedad0;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; padding: 0 10px 22px; }
+    .brand-mark {
+      display: grid; width: 28px; height: 28px; place-items: center;
+      border-radius: 9px; background: #2e2d29; color: #fff; font-size: 14px; font-weight: 650;
+    }
+    .brand-name { font-size: 15px; font-weight: 650; letter-spacing: -0.01em; }
+    .new-chat {
+      display: flex; align-items: center; gap: 8px; width: 100%; height: 38px; padding: 0 11px;
+      border: 1px solid #d4cfc4; border-radius: 10px; background: #f6f4ef;
+      color: #403e39; font-size: 13px; font-weight: 500;
+    }
+    .plus { margin-top: -1px; font-size: 19px; font-weight: 300; line-height: 1; }
+    .side-label { margin: 25px 10px 9px; color: #8a857a; font-size: 11px; letter-spacing: 0.09em; }
+    .history { display: flex; flex-direction: column; gap: 3px; }
+    .history-item {
+      display: flex; align-items: center; gap: 9px; height: 34px; padding: 0 10px;
+      border-radius: 8px; color: #615e56; font-size: 13px; white-space: nowrap;
+    }
+    .history-item.active { background: #dcd8ce; color: #2d2b27; font-weight: 550; }
+    .history-dot { width: 5px; height: 5px; flex: 0 0 auto; border-radius: 50%; background: currentColor; opacity: 0.55; }
+    .side-footer { margin-top: auto; display: flex; align-items: center; gap: 9px; padding: 14px 9px 0; border-top: 1px solid #d9d5cc; color: #777268; font-size: 12px; }
+    .avatar { display: grid; width: 24px; height: 24px; place-items: center; border-radius: 50%; background: #d2cec4; color: #514e47; font-size: 11px; font-weight: 650; }
+    .main { position: relative; display: flex; flex-direction: column; min-width: 0; background: #fbfaf7; }
+    .topbar { display: flex; align-items: center; height: 58px; padding: 0 28px; border-bottom: 1px solid #e8e4db; }
+    .crumb { color: #8a857c; font-size: 12px; }
+    .slash { margin: 0 8px; color: #bcb6aa; }
+    .doc-title { color: #4a4741; font-size: 12px; font-weight: 550; }
+    .top-right { margin-left: auto; display: flex; align-items: center; gap: 9px; color: #828075; font-size: 11px; }
+    .live-dot { width: 6px; height: 6px; border-radius: 50%; background: #8a9d83; }
+    .conversation { flex: 1; width: min(820px, calc(100% - 96px)); margin: 0 auto; padding-top: 28px; }
+    .day { display: flex; align-items: center; gap: 12px; margin-bottom: 25px; color: #a6a197; font-size: 11px; }
+    .day::before, .day::after { height: 1px; flex: 1; content: ""; background: #e8e4dc; }
+    .message { display: flex; gap: 12px; margin-bottom: 25px; }
+    .message.user { justify-content: flex-end; }
+    .message.user .bubble {
+      max-width: 630px; padding: 11px 15px; border: 1px solid #dcd7cc; border-radius: 14px 14px 4px 14px;
+      background: #eeebe3; color: #3d3a35; font-size: 14px; line-height: 1.65;
+    }
+    .bot-mark { display: grid; width: 26px; height: 26px; flex: 0 0 auto; place-items: center; margin-top: 1px; border-radius: 8px; background: #30302d; color: #f8f6f1; font-size: 12px; font-weight: 650; }
+    .answer { padding-top: 1px; font-size: 14px; line-height: 1.8; color: #3e3b35; }
+    .answer p { margin: 0 0 11px; }
+    .answer .todo { margin: 8px 0 0; padding: 0; list-style: none; }
+    .answer .todo li { display: flex; align-items: baseline; gap: 9px; margin: 3px 0; }
+    .small-check { display: inline-block; width: 5px; height: 5px; flex: 0 0 auto; border-radius: 50%; background: #8f8a80; transform: translateY(-2px); }
+    .answer .closing { margin-top: 15px; color: #615d54; font-size: 13px; }
+    .composer-wrap { position: relative; flex: 0 0 auto; padding: 0 28px 23px; }
+    .composer-card {
+      width: min(820px, calc(100% - 40px)); margin: 0 auto; padding: 12px 13px 10px;
+      border: 1px solid #d9d4c9; border-radius: 16px; background: #fffefa;
+      box-shadow: 0 7px 24px rgba(64, 55, 35, 0.06), 0 1px 3px rgba(64, 55, 35, 0.04);
+    }
+    .input-area { position: relative; min-height: 45px; padding: 0 2px; }
+    .suggestion {
+      display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      color: #9d978c; font-size: 14.5px; line-height: 24px; letter-spacing: 0.005em;
+    }
+    .suggestion .hint {
+      display: inline-block; margin-left: 6px; padding: 0 6px; border: 1px solid #dfdacf;
+      border-radius: 5px; background: #f7f4ec; color: #989185; font-size: 10px; line-height: 18px;
+      vertical-align: 1px; letter-spacing: 0.01em;
+    }
+    .accepted-text { color: #34312c; font-size: 14.5px; line-height: 24px; }
+    .caret { display: inline-block; width: 1.5px; height: 18px; margin-left: 2px; vertical-align: -3px; background: #504c44; animation: none; }
+    .composer-tools { display: flex; align-items: center; gap: 7px; margin-top: 8px; }
+    .tool-button { display: grid; width: 28px; height: 28px; place-items: center; border: 0; border-radius: 8px; background: transparent; color: #7d786e; font-size: 19px; line-height: 1; }
+    .tool-button.soft { background: #f2efe7; }
+    .model-chip { display: flex; align-items: center; gap: 6px; height: 27px; padding: 0 8px; border-radius: 7px; color: #777168; font-size: 11px; }
+    .chevron { color: #aaa397; font-size: 10px; }
+    .send { display: grid; width: 30px; height: 30px; margin-left: auto; place-items: center; border-radius: 50%; background: #dedad0; color: #fffdf8; font-size: 17px; }
+    .badge {
+      position: absolute; right: 32px; top: 14px; display: flex; align-items: center; gap: 6px;
+      padding: 5px 9px; border: 1px solid #e0dbd1; border-radius: 999px; background: #f8f6f1;
+      color: #918b7f; font-size: 10.5px; letter-spacing: 0.01em;
+    }
+    .badge-mark { width: 5px; height: 5px; border-radius: 50%; background: #9ca691; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">D</div>
+        <div class="brand-name">DeepSeek Harness</div>
+      </div>
+      <div class="new-chat"><span class="plus">＋</span><span>新会话</span></div>
+      <div class="side-label">会话</div>
+      <div class="history">
+        <div class="history-item active"><span class="history-dot"></span>下一句提示词插件</div>
+        <div class="history-item"><span class="history-dot"></span>整理插件发布材料</div>
+        <div class="history-item"><span class="history-dot"></span>周报草稿</div>
+        <div class="history-item"><span class="history-dot"></span>周末行程</div>
+      </div>
+      <div class="side-footer"><div class="avatar">D</div><span>本地工作区</span></div>
+    </aside>
+    <main class="main">
+      <div class="topbar">
+        <span class="crumb">工作区</span><span class="slash">/</span><span class="doc-title">下一句提示词插件</span>
+        <div class="top-right"><span class="live-dot"></span><span>空闲</span></div>
+      </div>
+      <div class="badge"><span class="badge-mark"></span>界面示意图</div>
+      <section class="conversation">
+        <div class="day">今天 17:42</div>
+        <div class="message user">
+          <div class="bubble">请确认发布前还需要补哪些文件。</div>
+        </div>
+        <div class="message assistant">
+          <div class="bot-mark">D</div>
+          <div class="answer">
+            <p>还需要补下面这些：</p>
+            <ul class="todo">
+              <li><span class="small-check"></span><span>把默认 <code>debug</code> 关掉</span></li>
+              <li><span class="small-check"></span><span>重写 README</span></li>
+              <li><span class="small-check"></span><span>补齐 LICENSE 与 CHANGELOG</span></li>
+              <li><span class="small-check"></span><span>添加 screenshots.json 和预览图</span></li>
+            </ul>
+            <p class="closing">包名和仓库地址确认后再继续发布流程。</p>
+          </div>
+        </div>
+      </section>
+      <section class="composer-wrap">
+        <div class="composer-card">
+          <div class="input-area">
+            <div id="placeholder-line" class="suggestion">把默认 debug 关掉，重写 README，并补齐 LICENSE、CHANGELOG 和 screenshots.json。<span class="hint">Tab 采纳</span></div>
+            <div id="accepted-line" class="accepted-text" hidden>把默认 debug 关掉，重写 README，并补齐 LICENSE、CHANGELOG 和 screenshots.json。<span class="caret"></span></div>
+          </div>
+          <div class="composer-tools">
+            <div class="tool-button soft">＋</div>
+            <div class="tool-button">⌕</div>
+            <div class="model-chip"><span>DeepSeek</span><span class="chevron">⌄</span></div>
+            <div class="send">↑</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script>
+    var accepted = new URLSearchParams(location.search).get('state') === 'accepted'
+    if (accepted) {
+      document.getElementById('placeholder-line').hidden = true
+      document.getElementById('accepted-line').hidden = false
+      document.querySelector('.badge').innerHTML = '<span class="badge-mark"></span>界面示意图 · 按 Tab 后'
+    }
+  </script>
+</body>
+</html>
