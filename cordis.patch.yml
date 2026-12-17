@@ -1,0 +1,14 @@
+- insert:
+    - id: next-prompt-suggestion
+      name: 'dsh-next-prompt-suggestion'
+      config:
+        enabled: true
+        debug: false
+        backfillOnOpen: true
+        delayMs: 200
+        maxMessages: 12
+        maxCharsPerMessage: 1600
+        maxContextChars: 14000
+        maxTokens: 1024
+        timeoutMs: 45000
+        maxSuggestionChars: 140
