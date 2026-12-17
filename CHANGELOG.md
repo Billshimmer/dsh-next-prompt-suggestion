@@ -14,7 +14,7 @@
 - 打开旧会话时按需补生成，补生成前检查尾部完成轮次、已有建议与进行中的生成，避免重复调用模型或重复写入。
 - `enabled`、`backfillOnOpen`、生成预算、超时和字符上限等配置项。
 - 可选的阶段诊断日志：开启 `debug` 后记录调度、模型生成、projection 与 Client 显示条件。
-- 两张界面示意图及 `screenshots.json`，以及 Host / Client 冒烟测试。
+- 两张真实 DSH 界面截图（有依据的下一步、基于上下文的参考建议）及 `screenshots.json`，以及 Host / Client 冒烟测试。
 
 ### Changed
 
@@ -23,4 +23,5 @@
 - `debug` 默认值改为 `false`；默认不写 info 级 Host 诊断日志，warn/error 仍会记录。检查问题时再显式开启。
 - Client 不再把 info 级诊断输出到浏览器控制台；warn 级别提示保留。
 - 重写 README，补充安装、使用、配置、隐私、排查和测试说明。
+- README 截图区改用真实 DSH 界面截图，分别展示有依据的建议与上下文回退建议；删除 HTML 示意图。
 - 添加 MIT `LICENSE`，并在 `package.json` 中声明 `license` 与需要发布的文件。

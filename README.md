@@ -4,11 +4,11 @@
 
 一轮任务正常完成后，插件会先从会话日志里找一条**可验证的继续工作依据**：未解决的失败工具结果、未完成的 todo，或助手明确提出的确认问题。找到后用当前会话的模型路由生成“有依据的下一步”；找不到时仍会用该会话的对话上下文生成一条参考建议。建议以 placeholder 的形式显示在空输入框里；按 **Tab** 接受后变成可编辑的真实草稿，不会自动发送。
 
-| 建议显示（placeholder） | 按 Tab 后（可编辑草稿） |
+| 有依据的下一步（真实 DSH 截图） | 基于上下文的参考建议（真实 DSH 截图） |
 | --- | --- |
-| ![placeholder 效果示意](docs/screenshots/placeholder-preview.png) | ![按 Tab 采纳后的效果示意](docs/screenshots/accepted-preview.png) |
+| ![有依据的下一步：显示“依据 · 待办未完成”标签和建议 placeholder](docs/screenshots/evidence-preview.png) | ![基于上下文的参考建议：显示“参考 · 基于对话”标签和建议 placeholder](docs/screenshots/context-preview.png) |
 
-> 以上是用 HTML 渲染的界面示意图，不是实际 DSH 窗口截图，实际样式会随 DSH 主题和版本变化。
+两张均为真实 DSH 界面截图，展示建议的 placeholder 状态：左图命中未完成 todo，右图没有可验证依据、回退到对话上下文。按 Tab 后，建议正文会变成可编辑草稿，不会自动发送。
 
 ## 功能
 
@@ -178,7 +178,7 @@ ELECTRON_RUN_AS_NODE=1 "$DSH_NODE_EXECUTABLE" ./test/client-smoke.mjs
 - `test/smoke.mjs`：使用真实的 `Session`、事件与记录，配合伪造的 LLM 和投影，覆盖证据选择与优先级（失败工具 > todo > 明确问题）、无证据时的对话上下文回退、同名工具成功解决失败、无效锚点丢弃、v1 无依据记录忽略、标签写入、常规生成、projection 回放、切轮清空、异常结束、旧会话补生成及同轮去重、Host 诊断日志和客户端诊断回传接口。
 - `test/client-smoke.mjs`：伪造 `window.__ModuleLoader__`、React 与 DOM，覆盖加载器注册、`session.ensure` 上报、依据与参考标签渲染、缺少依据元数据时不显示、显示条件、`Tab → setDraft`（只填正文）、`Shift+Tab` 不采纳与诊断上报。
 
-当前两张图仍是 HTML 渲染的界面示意图，真实截图的拍摄清单与替换方式见 [`docs/SCREENSHOTS.md`](docs/SCREENSHOTS.md)；`screenshots.json` 按顺序清单化这些图片，供插件市场展示。
+截图取自真实 DSH 界面，图序与画面说明见 [`docs/SCREENSHOTS.md`](docs/SCREENSHOTS.md)；`screenshots.json` 按顺序列出这些截图，供插件市场展示。
 
 ## 许可与变更记录
 
